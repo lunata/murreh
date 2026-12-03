@@ -3,7 +3,7 @@ To change this license header, choose License Headers in Project Properties.
 To change this template file, choose Tools | Templates
 and open the template in the editor.
 */
-/* 
+/*
     Created on : Jun 6, 2020, 7:49:35 PM
     Author     : Nataly Krizhanovsky
 */
@@ -27,8 +27,8 @@ and open the template in the editor.
     justify-content: space-between;
 }
 
-.user-enter-input  > div,
-.user-registr-submit  > div {
+.user-enter-input>div,
+.user-registr-submit>div {
     width: 100%;
 }
 
@@ -55,7 +55,7 @@ and open the template in the editor.
 }
 
 .user-enter-submit {
-    align-items:  flex-start;
+    align-items: flex-start;
     display: flex;
     flex-wrap: nowrap;
     justify-content: space-between;
@@ -111,60 +111,70 @@ and open the template in the editor.
     display: none;
 }
 
-@media screen and (max-width: 395px) {    
-}
+@media screen and (max-width: 395px) {}
 
-@media screen and (min-width: 399px) {    
+@media screen and (min-width: 399px) {
     .logo img {
         width: 360px;
     }
+
     .user-menu {
         font-size: 12px;
     }
-    .user-enter-input > div {
+
+    .user-enter-input>div {
         width: 49%;
     }
-    .user-enter-input > div:first-child {
+
+    .user-enter-input>div:first-child {
         margin-right: 2%;
     }
+
     .user-registr-submit .user-registr-col {
         margin-right: 2%;
         width: 45%;
     }
+
     .user-registr-submit .remember-me {
         width: 33%;
     }
+
     .user-registr-submit .user-enter-submit {
         width: 20%;
     }
+
     .user-registr-submit .user-enter-submit .form-group,
-    .user-registr-submit .user-enter-submit .form-group input{
+    .user-registr-submit .user-enter-submit .form-group input {
         width: 100%;
     }
 }
 
-@media screen and (min-width: 450px) {    
+@media screen and (min-width: 450px) {
     .user-registr-submit .user-registr-col {
         margin-right: 2%;
         width: 49%;
     }
+
     .user-registr-submit .remember-me {
         width: 31%;
     }
+
     .user-registr-submit .user-enter-submit {
         width: 18%;
     }
+
     .user-menu-name {
         font-size: 20px;
     }
-    
+
     .user-menu-img {
         display: inline;
     }
 }
+
 /* sm */
-@media screen and (min-width: 576px) and (max-width: 767px) {    
-}
+@media screen and (min-width: 576px) and (max-width: 767px) {}
+
 /* md */
 @media screen and (max-width: 767px) {
     .user-enter {
@@ -173,42 +183,52 @@ and open the template in the editor.
         padding-bottom: 30px;
     }
 }
+
 @media screen and (min-width: 768px) {
     #header {
         display: flex;
         justify-content: space-between;
     }
-    .user-enter {
-        padding-top: 63px;
-    }
-    .user-enter-submit input[type="submit"] {
-        font-size: 14px;
-    }
-    .user-menu-img {
-        display: none;
-    }
-}
-@media screen and (min-width: 992px) {
+
     .logo img {
         padding: 30px 20px 30px 0;
         width: auto;
     }
+
+    .user-enter {
+        padding-top: 63px;
+    }
+
+    .user-enter-submit input[type="submit"] {
+        font-size: 14px;
+    }
+
+    .user-menu-img {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 992px) {
     .user-menu-name {
         font-size: 16px;
         line-height: 16px;
     }
+
     .user-menu a:not(:first-child) {
         margin-left: 20px;
     }
+
     .user-menu {
         font-size: 14px;
     }
+
     .user-menu-img {
         display: inline;
     }
 }
+
 /*
-@media screen and (min-width: 768px) and (max-width: 991px) {    
+@media screen and (min-width: 768px) and (max-width: 991px) {
     .user-registr-submit .remember-me {
         width: 31%;
     }
@@ -217,13 +237,15 @@ and open the template in the editor.
     }
 }*/
 /* lg */
-@media screen and (min-width: 1200px) {    
+@media screen and (min-width: 1200px) {
     .user-menu {
         font-size: 16px;
     }
+
     .user-registr-submit .remember-me {
         width: 31%;
     }
+
     .user-registr-submit .user-enter-submit {
         width: 18%;
     }

@@ -1,41 +1,45 @@
-.nav-tabs > li > a {
+.nav-tabs>li>a {
     text-decoration: none;
     text-transform: uppercase;
 }
+
 .tab-pane {
-    background-color: #f9f5f5; 
+    background-color: #f9f5f5;
     border-bottom: 1px #ccc solid;
     border-left: 1px #ccc solid;
     border-right: 1px #ccc solid;
     padding: 20px;
 }
 
-.nav-tabs > li.active > a,
-.nav-tabs > li.active > a:focus, 
-.nav-tabs > li.active > a:hover{
-    background-color: #f9f5f5; 
+.nav-tabs>li.active>a,
+.nav-tabs>li.active>a:focus,
+.nav-tabs>li.active>a:hover {
+    background-color: #f9f5f5;
     font-weight: bold;
 }
+
 .tab-pane h3,
 h3 .btn-link {
     font-size: 18px;
     color: #972d1a;
-    margin-top:0;
+    margin-top: 0;
     padding-top: 0;
 }
 
 h3 .btn-link:hover,
 h3 .btn-link:focus,
 h3 .btn-link:active {
-    color: #972d1a;    
+    color: #972d1a;
 }
 
 h3 .btn {
     padding: 0;
 }
+
 h3 .btn-link {
     font-size: 16px;
 }
+
 .anketa-ques-edit,
 .anketa-ques-copy,
 .concept-place-edit,
@@ -49,7 +53,7 @@ h3 .btn-link {
 }
 
 .anketa-ques {
-    padding: 0 20px 20px; 
+    padding: 0 20px 20px;
 }
 
 .card-body {
@@ -58,4 +62,27 @@ h3 .btn-link {
 
 .answer-copy {
     cursor: pointer;
+}
+
+.anketa-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.anketa-tabs::before,
+.anketa-tabs::after {
+    display: none;
+}
+
+.anketa-tabs>li {
+    flex: 0 0 auto;
+    float: none;
+    margin-bottom: 0;
+}
+
+.anketa-tabs>li>a {
+    padding: 12px 14px;
+    white-space: nowrap;
 }

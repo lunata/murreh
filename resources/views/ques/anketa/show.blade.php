@@ -21,22 +21,22 @@
                                   'submit_title' => null,
                                   'to_anketa_id' => $anketa->id,
                                   'modal_view'=>'ques.anketa_question._for_copy_answers'])
-        @endif         
-        
+        @endif
+
         <p><a href="{{route('anketas.index', $url_args)}}">{{ trans('messages.back_to_list') }}</a>
-                    
+
         @if (User::checkAccess('edit'))
             | @include('widgets.form.button._edit', ['route' => '/ques/anketas/'.$anketa->id.'/edit'.$args_by_get])
-            | @include('widgets.form.button._delete', 
-                            ['route' => 'anketas.destroy', 
+            | @include('widgets.form.button._delete',
+                            ['route' => 'anketas.destroy',
                              'obj' => $anketa,
                              'args'=>['id' => $anketa->id]])
         @else
             | {{ trans('messages.edit') }} | {{ trans('messages.delete') }}
-        @endif 
+        @endif
 {{--            | <a href="">{{ trans('messages.history') }}</a>--}}
         </p>
-        
+
         <p><b>{{trans('ques.fond_number')}}:</b> {{$anketa->fond_number}}</p>
         <p><b>{{trans('geo.district')}}:</b> {{$anketa->district->name}}</p>
         <p><b>{{trans('geo.place')}}:</b> {{$anketa->place->name}}</p>
@@ -46,25 +46,25 @@
         <p><b>{{trans('person.recorder')}}:</b> {{$anketa->recorder->toString()}}</p>
         @include('person.informant._to_string', ['informant'=>$anketa->informant])
         </p>
-        @endif         
-        
+        @endif
+
 <!-- Nav tabs -->
-        <ul class="nav nav-tabs" role="tablist">           
+        <ul class="nav nav-tabs anketa-tabs" role="tablist">
         @foreach($section_values as $section_id => $section_title)
             <li role="presentation"{!! $section_id === $active_section ? ' class="active"' : '' !!}>
                 <a href="#section{{$section_id}}" role="tab" data-toggle="tab">{{$section_title}}</a>
             </li>
         @endforeach
         </ul>
-        
+
 <!-- Tab panes -->
         <div class="tab-content">
         @foreach($section_values as $section_id => $section_title)
             <div role="tabpanel" class="tab-pane{{$section_id === $active_section ? ' active' : ''}}" id="section{{$section_id}}">
             @foreach($qsection_values[$section_id] as $qsection_id=>$qsection_title)
                 <h3>{{$qsection_title}}
-                    <i id="anketa-ques-edit-{{$qsection_id}}" class="anketa-ques-edit fa fa-pencil-alt fa-lg" data-qid="{{$qsection_id}}"></i>                
-                    <i id="anketa-ques-copy-{{$qsection_id}}" class="anketa-ques-copy fa fa-copy fa-lg" data-qid="{{$qsection_id}}"></i>                
+                    <i id="anketa-ques-edit-{{$qsection_id}}" class="anketa-ques-edit fa fa-pencil-alt fa-lg" data-qid="{{$qsection_id}}"></i>
+                    <i id="anketa-ques-copy-{{$qsection_id}}" class="anketa-ques-copy fa fa-copy fa-lg" data-qid="{{$qsection_id}}"></i>
                 </h3>
                 <img class="img-loading" id="loading-questions-{{$qsection_id}}" src="{{ asset('images/loading.gif') }}">
                 <div id="anketa-ques-{{$qsection_id}}" class="anketa-ques">
@@ -88,12 +88,12 @@
     recDelete('{{ trans('messages.confirm_delete') }}');
 /*    toggleSpecial();*/
     selectAnketaForCopy({{$anketa->id}}, '', true);
-    
+
     $(".anketa-ques-edit").click(function() {
         var qid=$(this).data('qid');
         loadAnketaQuestionForm({{$anketa->id}}, qid);
     });
-    
+
     $(".anketa-ques-copy").click(function() {
         var qid=$(this).data('qid');
         $("#qid-for-copy").val(qid);
